@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; }
+div { border-radius: 12px; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -162,6 +163,7 @@ button, input, textarea { font: inherit; }
   right: 70px;
   top: 82px;
   box-shadow: 0 0 0 18px rgba(216,192,235,.16);
+  animation: sun-glow 4s ease-in-out infinite;
 }
 .road { position: absolute; height: 170px; left: 0; right: 0; bottom: 0; background: #405854; }
 .road:after {
@@ -173,6 +175,7 @@ button, input, textarea { font: inherit; }
   bottom: 48px;
   background: repeating-linear-gradient(90deg, #edf0e9 0 45px, transparent 45px 75px);
   opacity: .75;
+  animation: road-scroll 1.8s linear infinite;
 }
 .building { position: absolute; bottom: 170px; background: #c8d2ce; box-shadow: inset -10px 0 rgba(20,62,53,.04); }
 .building:before {
@@ -186,7 +189,7 @@ button, input, textarea { font: inherit; }
 }
 .building-one { left: 36px; width: 150px; height: 210px; }
 .building-two { left: 176px; width: 125px; height: 280px; background:#b9c8c2; }
-.van { position: absolute; width: 480px; height: 190px; bottom: 85px; left: 130px; z-index: 3; }
+.van { position: absolute; width: 480px; height: 190px; bottom: 85px; left: 130px; z-index: 3; animation: van-bob 2.8s ease-in-out infinite; }
 .van-box { position:absolute; left:0; top:0; width:330px; height:170px; background:#f7f5ec; border: 5px solid var(--green); border-radius: 8px 3px 3px 8px; display:grid; place-content:center; text-align:center; }
 .van-box span { font-family:"Manrope"; font-size:46px; font-weight:800; color:var(--green); line-height:1; letter-spacing:-3px; }
 .van-box small { margin-top:8px; color:#718078; letter-spacing:2px; font-size:9px; font-weight:800; }
@@ -201,13 +204,28 @@ button, input, textarea { font: inherit; }
 .parcel-one { left:86px; transform:rotate(-4deg); }
 .parcel-two { left:45px; bottom:66px; transform:scale(.8) rotate(3deg); }
 
+@keyframes van-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes sun-glow {
+  0%, 100% { box-shadow: 0 0 0 18px rgba(216,192,235,.16); }
+  50% { box-shadow: 0 0 0 28px rgba(216,192,235,.08); }
+}
+@keyframes road-scroll {
+  to { background-position: -75px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .van, .sun, .road:after { animation: none; }
+}
+
 .services { padding-top: 100px; padding-bottom: 110px; }
 .section-heading { display:grid; grid-template-columns:1fr 390px; align-items:end; gap:60px; margin-bottom:52px; }
 .section-heading h2 { max-width:620px; font-size:48px; }
 .section-heading > p { color:var(--muted); line-height:1.7; margin:0 0 5px; }
 .dark { color:var(--green); }
 .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-.card { min-height:330px; border:1px solid var(--line); padding:34px 32px 28px; position:relative; display:flex; flex-direction:column; }
+.card { min-height:330px; border:1px solid var(--line); border-radius:12px; padding:34px 32px 28px; position:relative; display:flex; flex-direction:column; }
 .card.featured { background:var(--mint); border-color:var(--mint); }
 .card-icon { width:54px; height:54px; border-radius:50%; background:var(--cream); display:grid; place-items:center; margin-bottom:38px; }
 .featured .card-icon { background:#fff; }
@@ -252,7 +270,9 @@ button, input, textarea { font: inherit; }
 
 .contact { min-height:220px; display:grid; grid-template-columns:1fr 1fr; align-items:center; }
 .contact h2 { font-size:42px; }
-.contact-link { justify-self:end; width:min(420px,100%); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:24px 0; display:flex; justify-content:space-between; align-items:center; }
+.contact-methods { justify-self:end; width:min(420px,100%); }
+.contact-link { width:100%; border-top:1px solid var(--line); padding:18px 0; display:flex; justify-content:space-between; align-items:center; }
+.contact-link:last-child { border-bottom:1px solid var(--line); }
 .contact-link span { color:var(--muted); } .contact-link strong { color:var(--green); }
 footer { min-height:140px; max-width:1180px; margin:auto; border-top:1px solid var(--line); padding:28px; display:flex; align-items:center; justify-content:space-between; }
 .footer-brand .brand-mark { width:42px; height:42px; }
@@ -298,7 +318,7 @@ footer p { color:var(--muted); font-size:13px; }
   .booking-form { padding:24px 20px; }
   .field-row { grid-template-columns:1fr; gap:0; }
   .contact { grid-template-columns:1fr; gap:20px; padding-top:55px; padding-bottom:55px; }
-  .contact-link { justify-self:start; }
+  .contact-methods { justify-self:start; }
   footer { margin:0 20px; padding:28px 0; }
 }
 
